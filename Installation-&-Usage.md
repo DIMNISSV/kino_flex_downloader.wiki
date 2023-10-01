@@ -61,7 +61,7 @@ cd kino_flex_downloader
 # Usage
 1. Go to the `kino_flex_downloader" folder.
 ``cd kino_flex_downloader``
-2. Follow the instructions from [this page](https://github.com/DIMNISSV/kino_flex_downloader/wiki/Editing-an-example-for-downloading-another-series).
+2. Follow the instructions from [this page](https://github.com/DIMNISSV/kino_flex_downloader/wiki/Editing-Example-for-Downloading-Another-Serial).
 ### Linux:
 3. ``python3 examples\example.py``
 
