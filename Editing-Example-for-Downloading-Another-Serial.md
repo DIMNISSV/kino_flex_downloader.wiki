@@ -1,42 +1,45 @@
-This guide will walk you through the process of editing the provided Python script to download episodes of another serial. Follow the steps below to adapt the script for your desired serial.
+This guide will show you how to modify the provided Python script for downloading episodes of another series and how to change the download commands. Follow the steps below to adapt the script for your series and switch the commands to use `ffmpeg` for downloading.
 
-### Step 1: Choose Your Serial
+### Choose Your Series
 
-Firstly, decide which serial you want to download. Replace `'disenchantment'` with the slug of your chosen serial in the following lines:
+Firstly, decide which series (or movie) you want to download.
+
+Go to [kino-flex.ru](https://kino-flex.ru), select the desired series, and copy its slug from the URL. For example, for the link `https://kino-flex.ru/serial/shameless`, the slug would be `shameless`.
+
+Replace `'disenchantment'` with the slug of your chosen series in the following lines:
 
 ```python
-get_all_links('your_serial_slug', '')
-gen_bats('your_serial_slug')
+get_all_links('your_series_slug', '')
+gen_bats('your_series_slug')
 ```
 
-### Step 2: Set Paths
+### Set Paths
 
 Update the paths where the script will download and store files. Modify the `raws_pth` and `out_pth` variables with the appropriate directories for your system:
 
 ```python
-raws_pth = Path(r'your\raws\directory')
-out_pth = Path(r'your\output\directory')
+raws_pth = Path(r'your\directory\raws')
+out_pth = Path(r'your\directory\output')
 ```
 
-### Step 3: Run the Script
-
-Run the modified script. It will fetch the links for your chosen serial, generate batch files, and download the episodes accordingly.
-
-### Step 4: Optional Customizations
-
-Feel free to customize the download and conversion settings based on your preferences. You can adjust the parameters in the `download_args` and `ff_io_args` functions as needed.
+If all the formats in which you download are different from the output files, you can save everything in one place. You can replace these two lines with one like this:
 
 ```python
-# Example modification in download_args
-def download_args(i: str) -> tuple:
-    fu = FlexUrl(i)
-    pth = raws_pth / fu.season
-    pth.mkdir(parents=True, exist_ok=True)
-    return fu.url, pth / fu.episode[1:]
+raws_pth = out_pth = Path(r'your\common\directory\')
 ```
 
-### Step 5: Execute Batch Files
+### Change Download Commands
 
-After running the script, you'll find batch files in the specified `raws_pth` directory. Execute these batch files sequentially (1. download_audio.bat, 2. download_video.bat, 3. concatenate.bat, 4. convert.bat) to download, process, and convert the episodes.
+If, for example, you don't have `yt-dlp`, you can slightly modify the code in `gen_bats` to use `ffmpeg`.
 
-Now you have successfully adapted the script to download episodes of your chosen serial. Enjoy watching!
+```python
+# Example modification in gen_bats for using ffmpeg
+def gen_bats(slug: str):
+    # ...
+    # Generating bat for downloading videos using ffmpeg
+    batgen.generate(links, 'ffmpeg -i %s -c copy "%s.mp4"',
+                    download_args, raws_pth / '2. download_video.bat')
+    # ... other commands remain unchanged ...
+```
+
+Now you have successfully adapted the script for downloading episodes of your chosen series and changed the commands to use `ffmpeg`. Enjoy your watching!
