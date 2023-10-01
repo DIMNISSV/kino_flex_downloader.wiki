@@ -2,12 +2,13 @@
 Welcome to the kino_flex_downloader wiki!
 
 Review the code below to understand how to use the module.
+And visit [Installation & Usage](https://github.com/DIMNISSV/kino_flex_downloader/wiki/Installation-&-Usage) page
 
 # Russian
 Добро пожаловать на вики-страницу kino_flex_downloader!
 
 Просмотрите нижеприведенный код, чтобы понять как пользоваться модулем.
-
+И посетите страницу [Установка и использование](https://github.com/DIMNISSV/kino_flex_downloader/wiki/Установка-и-использование)
 
 # Code
 ```python
