@@ -1,7 +1,15 @@
+# English
 Welcome to the kino_flex_downloader wiki!
 
-Let's look at an example that will make it clear what to do and how to do it.
+Review the code below to understand how to use the module.
 
+# Russian
+Добро пожаловать на вики-страницу kino_flex_downloader!
+
+Просмотрите нижеприведенный код, чтобы понять как пользоваться модулем.
+
+
+# Code
 ```python
 import json
 from pathlib import Path
@@ -29,9 +37,9 @@ def ff_io_args(i: str) -> tuple:
     return iv_pth, ia_pth, pth
 
 
-def get_all_links(slug: str):
+def get_all_links(slug: str, token: str):
     ff = kino_flex.FlexFilm()
-    ff.set_jwt('JWT TOKEN')
+    ff.set_jwt(token)
     links = []
     for i in ff.get_links(slug):
         links.append(i)
@@ -40,23 +48,8 @@ def get_all_links(slug: str):
         json.dump(links, f)
 
 
-def gen_stranger_things_bats():
-    with open('strangerthings.json') as f:
-        links = json.load(f)
-
-    # Generating bat for downloading audios
-    batgen.generate(links, 'yt-dlp %s -f audio-5.1_AC-3 -N 3 -o "%s.ac3"',
-                    download_args, raws_pth / '1. download_audio.bat')
-    # Generating bat for convert
-    batgen.generate(links, 'ffmpeg -hwaccel d3d11va -i "%s" -i %s -c:v libsvtav1 "%s"',
-                    ff_io_args, raws_pth / '2. convert.bat')
-    # Generating bat for concatenate audio and video
-    batgen.generate(links, 'ffmpeg -hwaccel d3d11va -i "%s" -i "%s" -c copy "%s"',
-                    ff_io_args, raws_pth / '3. concatenate.bat')
-
-
-def gen_disenchantment_bats():
-    with open('disenchantment.json') as f:
+def gen_bats(slug: str):
+    with open(f'{slug}.json') as f:
         links = json.load(f)
 
     # Generating bat for downloading audios
@@ -68,6 +61,7 @@ def gen_disenchantment_bats():
     # Generating bat for concatenate audio and video
     batgen.generate(links, 'ffmpeg -hwaccel d3d11va '
                            '-i "%s" -i "%s" '
+                           '-map 0 -map 1 '
                            '-c copy "%s"',
                     ff_io_args, raws_pth / '3. concatenate.bat')
     # Generating bat for convert
@@ -76,12 +70,13 @@ def gen_disenchantment_bats():
                            '-c:v libsvtav1 -crf 21 -preset 8 '
                            '-c:a libopus -b:a 384k "%s"',
                     ff_io_args, raws_pth / '4. convert.bat')
+    batgen.generate(links, 'del %s /Q\ndel %s/Q\nrem %s',
+                    ff_io_args, raws_pth / '5. delete temp files.bat')
 
 
 if __name__ == '__main__':
     raws_pth = Path(r'D:\Torrents\#fg Disenchantment (WEB-DL 1080p)')
     out_pth = Path(r'D:\Torrents\Disenchantment (WEB-DLRip 1080p)')
-    get_all_links('disenchantment')
-    gen_disenchantment_bats()
-
+    # get_all_links('disenchantment', '')
+    gen_bats('disenchantment')
 ```
